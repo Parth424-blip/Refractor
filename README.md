@@ -1,17 +1,52 @@
-# Liquid Glass — v0.3.0 rendering lab
+# Refract
 
-An original React primitive for refractive glass surfaces. This is an AI-assisted prototype, not a published npm package or an implementation of a proprietary UI.
+**Shape the light.**
 
-## Try locally
+A lightweight React component for creating customizable,
+refractive glass surfaces with a simple, preset-first API.
 
-Use a supported Node.js LTS version (20.19+ or 22.12+ recommended).
-```sh
+[Live Playground](https://refractor2.netlify.app/)
+
+---
+
+## Overview
+
+Refract makes it easier to bring sophisticated glass effects
+into React applications without manually configuring complex
+SVG filters or relying on heavy animation libraries.
+
+Wrap your content, choose a material preset, and customize
+the effect when you need more control.
+
+## Features
+
+- SVG-based background refraction
+- Four customizable material presets
+- Directional lighting and edge highlights
+- Adjustable blur, tint, saturation and transparency
+- Support for arbitrary React children
+- TypeScript support
+- No additional runtime dependencies
+- Frosted glass fallback
+- Interactive playground with live JSX generation
+
+## Getting Started
+
+Refract is currently an experimental library available
+through its GitHub repository. npm publication is planned
+for a future release.
+
+Clone the repository:
+
+```bash
+git clone https://github.com/Parth424-blip/Refractor.git
+cd Refractor
 npm install
 npm run dev
 ```
-Open the URL in the terminal. Choose a material, inspect the Grid, drag the preview using its handle (or focus it and use arrow keys), and try different component examples. Uploading an image uses a local browser object URL; nothing is sent to a server. The generated JSX includes only overrides to the selected preset.
 
-## Use in your own React code
+## Basic Usage
+
 ```tsx
 import { LiquidGlass } from './src';
 
@@ -20,58 +55,120 @@ import { LiquidGlass } from './src';
 </LiquidGlass>
 ```
 
-All previous visual props remain supported:
+## Material Presets
+
+| Preset | Description |
+| --- | --- |
+| Clear | Transparent glass with pronounced refraction |
+| Frosted | Soft blur with subtle optical distortion |
+| Smoked | Darker glass with directional highlights |
+| Iridescent | Tinted glass with increased saturation |
+
+Every preset can be customized by overriding individual
+properties.
+
 ```tsx
-<LiquidGlass preset="smoked" radius={32} opacity={0.22} lightAngle={135}>
-  <YourContent />
+<LiquidGlass
+  preset="smoked"
+  radius={32}
+  opacity={0.25}
+  lightAngle={135}
+>
+  <YourComponent />
 </LiquidGlass>
 ```
-Explicit properties override the chosen preset. The default material is frosted, preserving the original v0.1 settings. The wrapper forwards normal div attributes. Use padding on your child and wrapper style for layout.
 
-### Props
+## Component API
 
-| Property | Type / range | Effect |
+| Property | Type | Description |
 | --- | --- | --- |
-| preset | clear, frosted, smoked, iridescent | Material defaults |
-| radius | number, 0–300 CSS px | Rounded corners |
-| blur | number, 0–60 CSS px | Background softening |
-| distortion | number, 0–100 CSS px | SVG displacement scale; limited for small components |
-| edge | number, 1–100 CSS px | Refraction band; limited on small components |
-| opacity | number, 0–1 | Tint layer opacity |
-| saturation | number, 0–3 | Color saturation |
-| tint | CSS color | Glass material color |
-| highlight | number, 0–1 | Rim light intensity |
-| lightAngle | number, 0–360 degrees | Directional rim and gradient |
-| shadow | boolean | Outer shadow |
-| refraction | auto or off | Force a frost-only fallback with off |
+| preset | string | Material preset |
+| blur | number | Background blur in pixels |
+| distortion | number | Displacement intensity |
+| edge | number | Width of the refraction region |
+| opacity | number | Tint opacity, from 0 to 1 |
+| saturation | number | Background saturation |
+| radius | number | Border radius in pixels |
+| tint | string | Custom CSS color |
+| highlight | number | Highlight intensity, from 0 to 1 |
+| lightAngle | number | Direction of lighting in degrees |
+| shadow | boolean | Enables the outer shadow |
+| refraction | 'auto' or 'off' | Controls optical displacement |
 
-The iridescent preset is a tinted, saturated stylistic approximation, not wavelength-dependent spectral dispersion.
+## Interactive Playground
 
-## Check and build
-```sh
+The playground provides a visual environment for exploring
+and customizing glass materials.
+
+- Switch between material presets.
+- Adjust individual rendering properties.
+- Preview cards, buttons, navigation bars and menus.
+- Experiment with different backgrounds or upload an image.
+- Drag components to examine background refraction.
+- Compare refractive glass with a frost-only surface.
+- Copy the generated React JSX.
+
+[Explore the playground](https://refractor2.netlify.app/)
+
+## How It Works
+
+Refract combines SVG displacement filters, dynamically
+generated displacement maps, backdrop filtering and layered
+highlights.
+
+The displacement map is calculated using the component's
+dimensions and rounded-rectangle geometry. ResizeObserver
+allows the map to update when the component changes size.
+
+The visual layers remain separate from the component's
+children, keeping content sharp and interactive.
+
+## Browser Compatibility
+
+SVG-based backdrop refraction is browser-dependent.
+Refract provides a basic glass fallback when the advanced
+effect is unavailable.
+
+The rendering engine is an experimental approximation
+of optical refraction rather than a physically accurate
+simulation. Cross-browser validation is ongoing.
+
+## Development
+
+```bash
+npm run dev
 npm run check
 npm test
 npm run build
 npm run build:playground
 ```
 
-The package build targets ESM and CJS with declaration files. React is a peer dependency. No additional runtime dependencies. Source files are in src/ and playground/. The generated dist/ files are not intended for editing.
+## Tech Stack
 
-The standalone liquid-glass-playground-v0.3.html can be opened directly in a browser without installing dependencies.
+- React
+- TypeScript
+- Vite
+- SVG Filters
+- Canvas API
+- CSS Backdrop Filters
+- ResizeObserver
 
-## Known limits and test recommendations
+## Project Status
 
-- SVG URL backdrop filters vary by browser. The separate basic frost layer remains even when the SVG filter is not supported; syntax probing is not proof of actual optical rendering. Browsers without backdrop-filter support retain tint and rim. Use refraction="off" for a predictable blur-only surface when supported.
-- The effect simulates 2D edge displacement; it is not physically accurate refraction, chromatic dispersion, or ray tracing. It needs a visible background.
-- A strong displacement can still produce optical artifacts; compare v0.1 and v0.2 with the Grid scene, especially narrow buttons.
-- Test many simultaneous surfaces, resize behavior, mobile, image upload, pointer drag, keyboard navigation, color contrast, and clipboard copy in target browsers before release.
-- A strict Content Security Policy may block the data URL for the displacement map.
-- The package name is a placeholder and package.json is private to prevent accidental publication.
+Refract is currently in its experimental development phase.
 
-## v0.3 playground updates
+- [x] Core rendering engine
+- [x] Material presets
+- [x] Interactive playground
+- [x] Public deployment
+- [ ] Comprehensive cross-browser testing
+- [ ] Performance optimization
+- [ ] npm publication
 
-Live preset thumbnails use the same LiquidGlass implementation as the main preview. The Photo scene uses a bundled AI-generated landscape asset, and the Liquid glass / Frost only comparison keeps all other material settings equal while disabling optical refraction. The comparison is preview-only: it does not modify generated JSX. The advanced refraction toggle still changes the generated code.
+## Author
 
-See RELEASE-CHECKLIST.md for browser testing and publication steps.
-# Refractor
-# Refractor
+Built by [Parth Tiwari](https://github.com/Parth424-blip).
+
+Refract is an AI-assisted design engineering project exploring
+the intersection of frontend development, visual design and
+developer experience.
