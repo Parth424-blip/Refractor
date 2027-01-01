@@ -12,7 +12,7 @@ const basic = [
 ] as const;
 const advanced = [
   ['distortion','Refraction',0,75,1,'px'], ['edge','Edge width',4,55,1,'px'],
-  ['blur','Blur',0,24,1,'px'], ['saturation','Saturation',0,2,.05,'×'],
+  ['blur','Blur',0,24,1,'px'], ['saturation', 'Saturation', 0, 2, .01, '×'],,
   ['highlight','Highlights',0,1,.05,''], ['lightAngle','Light angle',0,360,5,'°'],
 ] as const;
 type Position = {x:number;y:number};
@@ -21,7 +21,7 @@ type Control = typeof basic[number] | typeof advanced[number];
 function App(){
   const [preset,setPreset] = useState<GlassPreset>(defaultPreset);
   const [settings,setSettings] = useState<GlassMaterial>(()=>resolveMaterial());
-  const [scene,setScene]=useState('Spectrum');
+  const [scene, setScene] = useState('Photo');
   const [sample,setSample]=useState('Card');
   const [copyStatus,setCopyStatus]=useState('');
   const [clicks,setClicks]=useState(0);
@@ -82,7 +82,24 @@ function App(){
     return <label className="field" key={key}><div><span>{label}</span><output>{settings[key]}{unit}</output></div><input type="range" min={min} max={max} step={step} value={settings[key]} onChange={ev=>update(key,Number(ev.target.value))}/></label>;
   }
   return <main>
-    <header><div className="brand"><span className="mark"/> Liquid Glass <small>0.3</small></div><a href="#api">React usage ↘</a></header>
+    <header>
+  <div className="brand">
+    <span className="mark" />
+    Refract
+    <small>0.3</small>
+  </div>
+
+  <nav className="header-nav">
+    <a href="#api">Documentation</a>
+    <a
+      href="https://github.com/Parth424-blip/Refractor"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      GitHub ↗
+    </a>
+  </nav>
+</header>
     <section className="intro"><div><h1>Shape the light.</h1><p>A refractive glass material for any React component.</p></div></section>
     <div className="layout">
       <section className="preview">
@@ -112,12 +129,92 @@ function App(){
       <aside className="panel">
         <div className="panel-heading"><h2>Material</h2><button className="reset" onClick={()=>choosePreset(defaultPreset)}>Reset all</button></div>
         <div className="preset-grid">{materialNames.map(p=><button key={p} className={'preset '+p} aria-pressed={preset===p&&!custom} onClick={()=>choosePreset(p)}><span className="swatch" aria-hidden="true"><LiquidGlass preset={p} radius={8} style={{width:30,height:23}}><span/></LiquidGlass></span><span>{names[p]}</span>{preset===p&&<span className="preset-check">{custom?'·':'✓'}</span>}</button>)}</div>
-        <div className="current-material"><span>{custom?'Custom material':names[preset]}</span>{custom&&<button className="reset" onClick={()=>choosePreset(preset)}>Restore {names[preset]}</button>}</div>
+        {custom && (
+  <div className="current-material">
+    <span>Custom material</span>
+
+    <button
+      className="reset"
+      onClick={() => choosePreset(preset)}
+    >
+      Restore {names[preset]}
+    </button>
+  </div>
+)}
         <div className="basic-controls">{basic.map(field)}<label className="tint">Tint <span><code>{settings.tint}</code><input type="color" value={settings.tint} onChange={e=>update('tint',e.target.value)}/></span></label></div>
         <details className="advanced"><summary>Advanced settings</summary>{advanced.map(field)}<label className="toggle"><span>SVG refraction</span><input type="checkbox" checked={refraction} onChange={e=>{setRefraction(e.target.checked);setComparison('liquid')}}/></label><p className="small-note">Turn off to test the frosted fallback. SVG refraction is browser-dependent.</p></details>
       </aside>
     </div>
     <section className="code" id="api"><div className="panel-heading"><h2>React usage</h2><button onClick={copy}>{copyStatus||'Copy JSX'}</button></div><pre ref={codeRef}>{code}</pre><span className="sr-only" aria-live="polite">{copyStatus}</span></section>
-  </main>;
+ <section className="documentation">
+  <h2>Getting started</h2>
+
+  <p>
+    Refract is a lightweight React component
+    for creating customizable glass surfaces with
+    optical distortion, blur, tint and directional
+    highlights.
+  </p>
+
+  <h3>Try it locally</h3>
+
+  <p>
+    Clone the repository to experiment with
+    the component in your own React project.
+  </p>
+
+  <pre>{`git clone https://github.com/Parth424-blip/Refractor.git
+cd Refractor
+npm install
+npm run dev`}</pre>
+
+  <h3>Basic usage</h3>
+
+  <pre>{`import { LiquidGlass } from './src';
+
+<LiquidGlass preset="clear">
+  <button>Get started</button>
+</LiquidGlass>`}</pre>
+
+  <h3>How it works</h3>
+
+  <p>
+    Refract generates SVG displacement maps
+    based on the component's dimensions to
+    simulate optical refraction around its edges.
+    The material combines backdrop filtering,
+    transparency and directional highlights
+    while keeping the content sharp and interactive.
+  </p>
+
+  <h3>Browser compatibility</h3>
+
+  <p>
+    Optical refraction depends on browser support
+    for SVG backdrop filters. Unsupported browsers
+    fall back to a basic glass material.
+  </p>
+
+  <h3>About this project</h3>
+
+  <p>
+    An AI-assisted experimental React library
+    built by Parth Tiwari. The source code is
+    available on GitHub, with npm publication
+    planned for a future release.
+  </p>
+</section>
+
+<footer className="site-footer">
+  <span>Refract — Built by Parth Tiwari.</span>
+
+  <a
+    href="https://github.com/Parth424-blip/Refractor"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    View source ↗
+  </a>
+</footer> </main>;
 }
 createRoot(document.getElementById('root')!).render(<App/>);
